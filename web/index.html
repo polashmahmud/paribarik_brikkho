@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <base href="$FLUTTER_BASE_HREF">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FDFCFA">
+  <title>পারিবারিক বৃক্ষ</title>
+  <link rel="icon" type="image/png" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    @font-face { font-family: "Li Ador Noirrit"; src: url(assets/assets/fonts/LiAdorNoirrit-Regular.ttf); font-display: swap }
+    html, body { height: 100%; margin: 0; background: #FDFCFA; color: #2E2926 }
+    #wait { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; font: 17px/1.5 "Li Ador Noirrit", "Noto Sans Bengali", sans-serif }
+    #wait img { width: 64px; height: 64px; border-radius: 18px }
+    #wait p { margin: 0; max-width: 24em }
+    #wait button { font: inherit; border: 0; border-radius: 99px; padding: 12px 24px; background: #1F5C3F; color: #fff; cursor: pointer }
+    #wait button:focus-visible { outline: 3px solid #2E2926; outline-offset: 3px }
+  </style>
+</head>
+<body>
+  <div id="wait" role="status">
+    <img src="img/icon-192.png" alt="">
+    <p id="say">খোলা হচ্ছে…</p>
+    <button id="here" hidden>এখানে খুলুন</button>
+  </div>
+  <noscript>পারিবারিক বৃক্ষ চালাতে ব্রাউজারে JavaScript চালু করুন।</noscript>
+  <script>
+    const wait = document.getElementById('wait');
+    const say = document.getElementById('say');
+    const here = document.getElementById('here');
+
+    function start() {
+      const script = document.createElement('script');
+      script.src = 'flutter_bootstrap.js';
+      script.onerror = () => { say.textContent = 'অ্যাপ খোলা যায়নি। ইন্টারনেট দেখে পাতাটি আবার লোড করুন।'; };
+      document.body.append(script);
+      addEventListener('flutter-first-frame', () => wait.remove(), { once: true });
+    }
+
+    // One tab at a time: two would each keep their own copy of the tree,
+    // and one could write into an account the other had just left.
+    function open(options) {
+      navigator.locks.request('paribarik-brikkho', options, (lock) => {
+        if (!lock) {
+          say.textContent = 'পারিবারিক বৃক্ষ অন্য একটি ট্যাবে খোলা আছে।';
+          here.hidden = false;
+          return;
+        }
+        here.hidden = true;
+        say.textContent = 'খোলা হচ্ছে…';
+        start();
+        return new Promise(() => {});
+      }).catch(() => location.reload()); // Another tab took over.
+    }
+    here.onclick = () => open({ steal: true });
+    if (navigator.locks) open({ ifAvailable: true }); else start();
+  </script>
+</body>
+</html>

@@ -10,6 +10,7 @@ import '../models.dart';
 import '../util/fmt.dart';
 import '../util/kinship.dart';
 import '../util/tree_edit.dart';
+import '../util/tree_file.dart';
 import 'api.dart';
 import 'files.dart';
 import 'local_db.dart';
@@ -178,6 +179,67 @@ class Store extends ChangeNotifier {
     };
   }
 
+  /// What bringing [file] in would do.
+  TreeMerge mergeFile(TreeFile file) => mergeTreeFile(graph.all, file, _tree);
+
+  /// Brings [file] into the tree. [photo] makes one of its pictures ready to
+  /// keep, or gives null when it cannot be read; those are left out and
+  /// counted in `lost`.
+  Future<({TreeMerge merge, int lost, Future<void> Function() undo})>
+  importTree(
+    TreeFile file, {
+    required Future<Uint8List?> Function(String base64) photo,
+    void Function(int done, int of)? onPhoto,
+  }) async {
+    final tree = _tree;
+    final ready = <String, String>{};
+    final wanted = mergeFile(file).photos.values.toSet();
+    for (final (i, key) in wanted.indexed) {
+      onPhoto?.call(i, wanted.length);
+      final bytes = await photo(file.photos[key]!);
+      if (bytes == null) continue;
+      ready[key] = await addFile(
+        bytes,
+        id: treeFileId(tree, 'photo/${file.photos[key]}'),
+      );
+    }
+    // The pictures took a while: the tree may have changed under them.
+    if (_meta['tree'] != '$tree' || !canEdit) {
+      throw StateError('the tree changed during an import');
+    }
+    final merge = mergeFile(file);
+    for (final MapEntry(key: id, value: key) in merge.photos.entries) {
+      merge.edit[id]!.photoId = ready[key];
+    }
+    // Saying who one is first keeps the first page until both are done.
+    if (me == null && merge.self != null) await setSelf(merge.self);
+    final undo = await apply(merge.edit);
+    return (merge: merge, lost: wanted.length - ready.length, undo: undo);
+  }
+
+  /// The whole tree as a file. Pictures that are neither here nor to be had
+  /// from the server now are left out and counted in `lost`.
+  Future<({TreeFile file, int lost})> exportTree({
+    void Function(int done, int of)? onPhoto,
+  }) async {
+    final people = [for (final p in graph.all) p.copy()];
+    final self = me?.id;
+    final wanted = {for (final p in people) ?p.photoId};
+    final photos = <String, String>{};
+    for (final (i, id) in wanted.indexed) {
+      onPhoto?.call(i, wanted.length);
+      try {
+        photos[id] = base64Encode(await files.get(id));
+      } on ApiException catch (e) {
+        debugPrint('export photo: $e');
+      }
+    }
+    return (
+      file: TreeFile(people: people, self: self, photos: photos),
+      lost: wanted.length - photos.length,
+    );
+  }
+
   /// Says who this account is in the tree.
   Future<void> setSelf(String? id) async {
     _meta['self'] = id ?? '';
@@ -189,8 +251,8 @@ class Store extends ChangeNotifier {
   }
 
   /// Keeps a picture here and lines it up for the server.
-  Future<String> addFile(Uint8List bytes) async {
-    final id = _uuid.v4();
+  Future<String> addFile(Uint8List bytes, {String? id}) async {
+    id ??= _uuid.v4();
     await files.put(id, bytes);
     await _saveUploads({..._uploads, id});
     return id;

@@ -1,0 +1,54 @@
+{
+  "app": "paribarik-brikkho",
+  "version": 1,
+  "self": "rme",
+  "people": [
+    {
+      "id": "rme", "name": "আরিফ হাসান", "placeholder": false, "nick": "আরিফ", "gender": "m",
+      "father_id": "rf", "mother_id": "rm",
+      "spouses": [{"id": "rw", "year": 2018}], "bonds": ["rb"],
+      "birth": "1990-02-28", "birth_year": null, "birth_day": null, "approx": false,
+      "dead": false, "death": null, "death_year": null,
+      "phones": ["01711-234567"], "emails": ["arif@example.com"],
+      "social": {"facebook": "arif.hasan", "imo": "01711234567"},
+      "place": "রংপুর", "job": "শিক্ষক", "blood": "O+", "note": "বড় ছেলে", "photo_id": "rme"
+    },
+    {
+      "id": "rf", "name": "হাসান আলী", "placeholder": false, "nick": "", "gender": "m",
+      "father_id": null, "mother_id": null,
+      "spouses": [{"id": "rm"}], "bonds": [],
+      "birth": null, "birth_year": 1950, "birth_day": null, "approx": true,
+      "dead": true, "death": null, "death_year": 2015,
+      "phones": [], "emails": [], "social": {},
+      "place": "", "job": "", "blood": "", "note": "", "photo_id": null
+    },
+    {
+      "id": "rm", "name": "", "placeholder": true, "nick": "", "gender": "f",
+      "father_id": null, "mother_id": null,
+      "spouses": [{"id": "rf"}], "bonds": [],
+      "birth": null, "birth_year": null, "birth_day": null, "approx": false,
+      "dead": false, "death": null, "death_year": null,
+      "phones": [], "emails": [], "social": {},
+      "place": "", "job": "", "blood": "", "note": "", "photo_id": null
+    },
+    {
+      "id": "rw", "name": "নাসরিন", "placeholder": false, "nick": "", "gender": "f",
+      "father_id": null, "mother_id": null,
+      "spouses": [{"id": "rme", "year": 2018}], "bonds": [],
+      "birth": null, "birth_year": null, "birth_day": "12-24", "approx": false,
+      "dead": false, "death": null, "death_year": null,
+      "phones": [], "emails": [], "social": {},
+      "place": "", "job": "", "blood": "", "note": "", "photo_id": null
+    },
+    {
+      "id": "rb", "name": "কামাল", "placeholder": false, "nick": "", "gender": "m",
+      "father_id": null, "mother_id": null,
+      "spouses": [], "bonds": ["rme"],
+      "birth": null, "birth_year": null, "birth_day": null, "approx": false,
+      "dead": false, "death": null, "death_year": null,
+      "phones": [], "emails": [], "social": {},
+      "place": "", "job": "", "blood": "", "note": "", "photo_id": null
+    }
+  ],
+  "photos": {"rme": "/9j/"}
+}

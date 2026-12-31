@@ -14,6 +14,7 @@ import '../widgets/code_field.dart';
 import '../widgets/parts.dart';
 import '../widgets/row_parts.dart';
 import 'auth_screen.dart' show isPin;
+import '../sheets/tree_file_sheets.dart';
 import 'guide_screen.dart';
 import 'home_shell.dart';
 import 'members_screen.dart';
@@ -142,6 +143,25 @@ class SettingsScreen extends StatelessWidget {
                 trailing: rowArrow,
                 onTap: () => pickSelf(context),
               ),
+            if (s.canEdit) ...[
+              LedgerRow(
+                key: const ValueKey('import'),
+                leading: const IconTile(LucideIcons.fileInput),
+                title: 'ফাইল থেকে আনুন',
+                detail: 'অন্য অ্যাপ বা আগের কপি থেকে',
+                trailing: rowArrow,
+                onTap: () => openImportSheet(context),
+              ),
+              if (s.graph.real.isNotEmpty)
+                LedgerRow(
+                  key: const ValueKey('export'),
+                  leading: const IconTile(LucideIcons.fileOutput),
+                  title: 'ফাইলে রাখুন',
+                  detail: 'পুরো বৃক্ষ, ছবিসহ',
+                  trailing: rowArrow,
+                  onTap: () => openExportSheet(context),
+                ),
+            ],
           ],
         ),
         const SectionTitle('সাহায্য'),

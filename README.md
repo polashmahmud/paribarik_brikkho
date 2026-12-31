@@ -18,6 +18,7 @@ One person starts the tree. The others sign in with their own mobile number and 
 - Upcoming birthdays and death anniversaries, with notifications on the day
 - Wish and remembrance cards in four shapes, to share or save as a picture
 - One tree for the whole family: the owner decides who may edit and who may only look
+- Save the whole tree, photos included, to a file, and bring such a file in from another account or from the family app
 - Undo after adding, changing or deleting someone
 - Works offline and syncs when back online
 - Sign-in with a mobile number and a 6-digit PIN
@@ -102,6 +103,7 @@ keyPassword=...
 |---|---|
 | `lib/util/kinship.dart` | Works out every kinship word from parents and marriages |
 | `lib/util/tree_edit.dart` | Changes to the tree: linking, unlinking and deleting people |
+| `lib/util/tree_file.dart` | The format a tree is saved to a file in, and how a file is merged into a tree |
 | `lib/util/occasion_wish.dart` | The words on the cards |
 | `lib/data` | API client, local database, session, photos and the synced `Store` |
 | `lib/nav.dart` | Who is in the middle of the tree, and whose eyes it is seen through |
@@ -112,6 +114,8 @@ keyPassword=...
 ## Privacy
 
 Everyone in a tree can see all of it, including phone numbers and photos. A member's own mobile number is shown only to the tree's owner. Data goes to the backend you configure and to no other service. It is not encrypted there, so whoever runs it can read it. The copies on Windows and in a browser are not encrypted either; logging out deletes them.
+
+A tree saved to a file is not encrypted: whoever gets the file can read everything in it, phone numbers and photos included.
 
 Contacts are read only when you ask for it, and stay on the phone until you save the person.
 

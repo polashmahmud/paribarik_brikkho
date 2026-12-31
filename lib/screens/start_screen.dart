@@ -7,6 +7,7 @@ import '../data/store.dart';
 import '../models.dart';
 import '../platform.dart';
 import '../sheets/join_sheet.dart';
+import '../sheets/tree_file_sheets.dart';
 import '../theme.dart';
 import '../util/tree_edit.dart';
 import '../widgets/parts.dart';
@@ -162,6 +163,14 @@ class _StartScreenState extends State<StartScreen> {
               'কোনো আত্মীয় আগেই বৃক্ষ তৈরি করে থাকলে তাঁর কাছ থেকে কোড নিন।',
           trailing: rowArrow,
           onTap: () => openJoinSheet(context),
+        ),
+        LedgerRow(
+          key: const ValueKey('import'),
+          leading: const IconTile(LucideIcons.fileInput, fg: AppColors.green),
+          title: 'ফাইল থেকে আনুন',
+          detail: 'অন্য অ্যাপ থেকে বৃক্ষের ফাইল নামিয়ে থাকলে সেটি দিন।',
+          trailing: rowArrow,
+          onTap: () => openImportSheet(context),
         ),
       ],
     );
